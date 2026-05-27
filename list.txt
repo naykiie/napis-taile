@@ -1,0 +1,214 @@
+[Adblock Plus 2.0]
+! Title: napis-taile
+! Description: Blocks Nepal-based ads, trackers, and ad layout elements on popular Nepali news sites
+! Homepage: https://github.com/naykiie/napis-taile
+! Expires: 1 day
+! Version: 0.1
+! Last Modified: 2026-05-27
+! License: MIT
+
+
+! ==========================================
+! 1. NETWORK BLOCKS — TRACKERS & AD NETWORKS
+! ==========================================
+
+! found Nepal-specific-websites-serving ad networks
+||adalytics3.prixacdn.net^
+||reachableads.com^
+
+! Facebook / Meta tracking pixels and signal scripts
+||connect.facebook.net/signals/*
+||connect.facebook.net/en_US/fbevents.js
+
+! ShareThis analytics and widget tracking
+||platform-cdn.sharethis.com^
+||l.sharethis.com^
+||ws.sharethis.com^
+
+! Google Ad Services (commonly loaded on Nepali news sites, added just for formality)
+||pagead2.googlesyndication.com^
+||tpc.googlesyndication.com^
+||adservice.google.com^
+||doubleclick.net^
+||googleads.g.doubleclick.net^
+
+! Generic ad/tracker patterns
+||ads.*.com/track/*
+||pixel.*.com/track/*
+||bigyapan.*.com/track/*
+||bigyaapan.*.com/track/*
+
+! ==========================================
+! 2. NETWORK BLOCKS — SITE-SPECIFIC CDN ADS
+! ==========================================
+
+! Ekantipur — ad images and promoted content on their CDN
+||assets-cdn.ekantipur.com/uploads/source/ads/*
+||assets-cdn.ekantipur.com/uploads/source/sponsored/*
+||cdn.ekantipur.com/ads/*
+
+! Ratopati — promo/ad media
+||npcdn.ratopati.com/media/promo/*
+||npcdn.ratopati.com/media/ads/*
+
+! Setopati — ad directory (bigyaapan)
+||setopati.com/uploads/bigyaapan/*
+||setopati.com/uploads/ads/*
+
+! Onlinekhabar — ad assets
+||ok-cdn.onlinekhabar.com/uploads/ads/*
+||ok-cdn.onlinekhabar.com/uploads/promo/*
+
+
+! ==========================================
+! 3. COSMETIC BLOCKS — EKANTIPUR
+! ==========================================
+
+! Sponsored / banner sections
+ekantipur.com##div.spo-section
+ekantipur.com##div.spo-section.banner_spo
+ekantipur.com##.header-top-spo.desktop-top-spo
+ekantipur.com##.header-top-spo
+ekantipur.com##.top-spo-wrap
+
+! Ad figure elements without hover (common ad image wrappers)
+ekantipur.com##figure.no-hover
+
+! Generic ad containers
+ekantipur.com##div[id^="div-gpt-ad"]
+ekantipur.com##div[class*="gpt-ad"]
+ekantipur.com##.ek-ad-slot
+ekantipur.com##.ek-advertisement
+ekantipur.com##iframe[src*="doubleclick"]
+
+
+! ==========================================
+! 4. COSMETIC BLOCKS — RATOPATI
+! ==========================================
+
+! Skip/popup banner at page load
+ratopati.com##section.skip__banner-ad
+
+! Ad grid and sidebar containers
+ratopati.com##.full-banner-adv
+ratopati.com##.adv-item
+ratopati.com##.dnn-ad-placeholder
+ratopati.com##.sidebar-adv
+ratopati.com##.dn__side--add
+ratopati.com##.rp-ad-wrapper
+ratopati.com##div[id^="div-gpt-ad"]
+ratopati.com##div[class*="advertisement"]
+
+
+! ==========================================
+! 5. COSMETIC BLOCKS — ONLINEKHABAR
+! ==========================================
+
+! Standard ad containers
+onlinekhabar.com##.okam-each-ad
+onlinekhabar.com##.ok-sidebar-ad
+onlinekhabar.com##.okam-ad-position-wrap
+onlinekhabar.com##.ok-full-widht-adv
+onlinekhabar.com##.ok-full-width-adv
+
+! Right column — only empty/ad inner containers, preserving news content
+onlinekhabar.com##.ok-col-right .ok-sidebar-ad
+onlinekhabar.com##.ok-col-right div[class*="advertisement"]
+onlinekhabar.com##.ok-col-right div[id^="div-gpt-ad"]
+
+! Expand left column to fill the space left by removed right-column ads
+onlinekhabar.com##.ok-col-left:style(width: 100% !important; max-width: 100% !important; flex: 0 0 100% !important;)
+
+! Generic ad slots
+onlinekhabar.com##div[id^="div-gpt-ad"]
+onlinekhabar.com##iframe[id^="google_ads"]
+
+
+! ==========================================
+! 6. COSMETIC BLOCKS — SETOPATI
+! ==========================================
+
+! Sticky footer banner (bigyaapan = advertisement in Nepali)
+setopati.com##.sticky-footer-bigyaapan
+setopati.com##.bigyaapan-footer-wrap
+
+! Advertisement content grid slots
+setopati.com##.full-bigyaapan
+setopati.com##.desktop-bigyaapan-only
+setopati.com##.mobile-bigyaapan-only
+setopati.com##.bigyaapan-wrap
+setopati.com##div[class*="bigyaapan"]
+
+! Generic ad slots
+setopati.com##div[id^="div-gpt-ad"]
+
+
+! ==========================================
+! 7. CROSS-SITE GENERIC AD SELECTORS (generic terms just in case of any modification)
+! ==========================================
+
+! Shared across ekantipur, ratopati, onlinekhabar, setopati
+ekantipur.com,ratopati.com,onlinekhabar.com,setopati.com##.ad-label
+ekantipur.com,ratopati.com,onlinekhabar.com,setopati.com##.advertisement-wrapper
+ekantipur.com,ratopati.com,onlinekhabar.com,setopati.com##div[class*="ad-box"]
+ekantipur.com,ratopati.com,onlinekhabar.com,setopati.com##div[class*="advertisement"]
+ekantipur.com,ratopati.com,onlinekhabar.com,setopati.com##div[id*="advertisement"]
+ekantipur.com,ratopati.com,onlinekhabar.com,setopati.com##div[id^="div-gpt-ad"]
+ekantipur.com,ratopati.com,onlinekhabar.com,setopati.com##ins.adsbygoogle
+ekantipur.com,ratopati.com,onlinekhabar.com,setopati.com##iframe[src*="doubleclick"]
+ekantipur.com,ratopati.com,onlinekhabar.com,setopati.com##iframe[src*="googlesyndication"]
+
+! Hides "Advertisement" label text nodes
+ekantipur.com,ratopati.com,onlinekhabar.com,setopati.com##.ad-text-label
+ekantipur.com,ratopati.com,onlinekhabar.com,setopati.com##span[class*="ad-label"]
+
+
+! ==========================================
+! 8. MODAL, POPUP REMOVAL & SCROLL RESTORATION
+! ==========================================
+
+! --- Ekantipur ---
+! Hide active popup modals and their dark overlays
+ekantipur.com##.modal.fade.custom-modal.show
+ekantipur.com##.modal.fade.rb-modal.show
+ekantipur.com##.modal-backdrop
+ekantipur.com##.cookie-consent-banner
+ekantipur.com##.newsletter-popup
+
+! Restore scroll — strips the overflow/position lock added by modal JS
+ekantipur.com##body:style(overflow: auto !important; position: static !important;)
+
+! --- Ratopati ---
+! Hide modal and backdrop
+ratopati.com##.modal-open
+ratopati.com##.modal-backdrop
+ratopati.com##.rp-popup-wrap
+
+! Restore scroll and reset padding injected by Bootstrap modal
+ratopati.com##body:style(overflow: auto !important; position: static !important; padding-right: 0px !important;)
+
+! --- Onlinekhabar ---
+onlinekhabar.com##.ok-popup-wrapper
+onlinekhabar.com##.ok-overlay
+onlinekhabar.com##body:style(overflow: auto !important; position: static !important;)
+
+! --- Setopati ---
+setopati.com##.popup-bigyaapan
+setopati.com##.popup-overlay
+setopati.com##body:style(overflow: auto !important; position: static !important;)
+
+
+! ==========================================
+! 9. AGGRESSIVE / EXPERIMENTAL (TEST BEFORE ENABLING)
+! ==========================================
+! These rules are potentially site-breaking and need verification.
+! Comment out any rule that breaks page layout.
+
+! Ratopati right sidebar removal (may remove non-ad content too)
+!ratopati.com##.col-right-sidebar
+
+! Ekantipur right rail (test: may hide trending/related articles)
+!ekantipur.com##.right-sidebar-wrap
+
+! Onlinekhabar full right column removal (more aggressive than per-element)
+!onlinekhabar.com##.ok-col-right
